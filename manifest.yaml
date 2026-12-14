@@ -1,0 +1,22 @@
+---
+applications:
+  # ============================================================================
+  # 5. Clinical Triage SSO Gateway (public entry point; p-identity login in front of the UI)
+  # ============================================================================
+  - name: clinical-triage-sso-gateway
+    path: ./target/clinical-triage-sso-gateway-1.0.0.jar
+    buildpacks:
+      - java_buildpack_offline
+    memory: 1G
+    instances: 1
+    routes:
+      - route: clinical-triage.apps.west.tnz-field-epc.lvn.broadcom.net
+    services:
+      - name: clinical-sso
+        parameters:
+          grant_types: [authorization_code]
+          scopes: [openid, profile, email]
+          redirect_uris:
+            - https://clinical-triage.apps.west.tnz-field-epc.lvn.broadcom.net/login/oauth2/code/sso
+    env:
+      JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+ } }'
