@@ -21,3 +21,9 @@ spring:
 
 ui:
   upstream-url: ${UI_UPSTREAM_URL:http://clinical-triage-ui.apps.internal:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
